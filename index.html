@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guide du Ciel</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif;border-radius:0 !important;}
+  body{background:#050814;color:#fff;line-height:1.6;}
+  header{padding:40px 18px;text-align:center;background:linear-gradient(#09142b,#030611);border-bottom:1px solid #203055;}
+  header h1{font-size:clamp(30px,5vw,54px);margin-bottom:8px;}
+  header p{opacity:.85;max-width:900px;margin:0 auto;}
+  nav{position:sticky;top:0;z-index:100;background:#0d1830;border-bottom:1px solid #203055;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:12px;}
+  nav a{color:#fff;text-decoration:none;padding:8px 12px;background:#16274b;border:1px solid #2f4777;}
+  nav a:hover{background:#243d70;}
+  section{max-width:1240px;margin:0 auto;padding:26px 16px;}
+  h2{color:#7bc9ff;margin-bottom:14px;font-size:28px;}
+  .intro,.card{background:#0e1730;border:1px solid #2f4777;}
+  .intro{padding:18px;margin:14px 0;}
+  .small{opacity:.85;font-size:14px;}
+  .controls{display:grid;grid-template-columns:1fr 220px;gap:10px;margin:14px 0;}
+  input,select{width:100%;padding:12px;background:#09142b;color:#fff;border:1px solid #2f4777;outline:none;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px;}
+  .card{padding:14px;display:flex;flex-direction:column;gap:8px;}
+  .card h3{font-size:20px;color:#fff;}
+  .meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;font-size:14px;}
+  .meta div{padding:6px 0;border-bottom:1px solid rgba(47,71,119,.35);}
+  .label{color:#7bc9ff;display:block;font-size:12px;letter-spacing:.3px;text-transform:uppercase;margin-bottom:2px;}
+  .tip{background:#10264a;border-left:4px solid #6fc5ff;padding:10px;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{border:1px solid #2f4777;padding:4px 8px;font-size:12px;background:#09142b;}
+  .footer{padding:28px 16px;text-align:center;opacity:.7;border-top:1px solid #203055;margin-top:24px;}
+  .hidden{display:none !important;}
+  @media (max-width:720px){.controls{grid-template-columns:1fr;}.meta{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+<header>
+  <h1>MapStellar.blog</h1>
+  <p>Obserevr le ciel n'a jamais était aussi facile avec notre blog !</p>
+</header>
+<nav>
+  <a href="#constellations">Liste</a>
+  <a href="#conseils">Astuces</a>
+  <a href="#planetes">Planètes</a>
+  <a href="#lune">Lune</a>
+</nav>
+
+<section id="constellations">
+  <h2>Constellations</h2>
+  <div class="intro">
+    <p class="small"></p>
+    <div class="controls">
+      <input id="search" type="text" placeholder="Rechercher une constellation…" />
+      <select id="filterSeason">
+        <option value="">Choisir une saison dans votre région</option>
+        <option>Hiver</option>
+        <option>Printemps</option>
+        <option>Été</option>
+        <option>Automne</option>
+        <option>Sud toute l’année</option>
+        <option>Nord toute l’année</option>
+      </select>
+    </div>
+  </div>
+  <div id="cards" class="grid"></div>
+</section>
+
+<section id="conseils">
+  <h2>Astuces et Conseils</h2>
+  <div class="intro">
+    <p>Choisis un endroit sombre, attends 15 à 20 minutes pour que tes yeux s’adaptent, évite la Lune trop brillante et commence souvent avec des jumelles plutôt qu’un télescope.</p>
+  </div>
+</section>
+
+<section id="planetes">
+  <h2>Planètes</h2>
+  <div class="intro">
+    <p><strong>Mercure</strong> : basse sur l’horizon. <strong>Vénus</strong> : très brillante. <strong>Mars</strong> : teinte rouge. <strong>Jupiter</strong> : très lumineuse. <strong>Saturne</strong> : très jolie au télescope. <strong>Uranus</strong> et <strong>Neptune</strong> : jumelles ou télescope conseillés.</p>
+  </div>
+</section>
+
+<section id="lune">
+  <h2>Lune</h2>
+  <div class="intro">
+    <p>Nouvelle Lune pour un ciel plus sombre, Premier Quartier pour une belle vision du relief, Pleine Lune pour voir l’astre entier, Dernier Quartier pour de belles ombres sur la surface.</p>
+  </div>
+</section>
+
+<div class="footer">Guide du Ciel — HTML sans bordures rondes</div>
+
+<script>
+const constellations = [
+  {name:'Andromède', season:'Automne', time:'21h–23h', direction:'Est puis Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Alpheratz, Mirach, Almach', object:'Galaxie d’Andromède (M31)', tip:'Repère le Grand Carré de Pégase puis suis la chaîne d’étoiles vers Mirach.', difficulty:'Moyenne', mythology:'Princesse liée au mythe de Persée.', neighbors:'Pégase, Persée, Cassiopée'},
+  {name:'Machine pneumatique', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile à l’œil nu', instrument:'Jumelles', stars:'Alpha Antliae, Delta Antliae', object:'Pas d’objet très brillant', tip:'Cherche une zone sombre entre des constellations plus faciles du sud.', difficulty:'Difficile', mythology:'Constellation moderne inspirée d’un instrument.', neighbors:'Hydre mâle, Voiles, Centaure'},
+  {name:'Oiseau de paradis', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Apodis', object:'Aucun objet majeur', tip:'À repérer près du pôle sud céleste, dans un ciel très sombre.', difficulty:'Difficile', mythology:'Constellation australe moderne.', neighbors:'Caméléon, Octant, Paon'},
+  {name:'Verseau', season:'Automne', time:'21h–1h', direction:'Sud puis Sud-Ouest', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Sadalsuud, Sadalmelik, Skat', object:'NGC 7293, amas et galaxies faibles', tip:'Cherche une grande zone d’étoiles discrètes sous Pégase et au-dessus du Capricorne.', difficulty:'Moyenne', mythology:'Le porteur d’eau.', neighbors:'Capricorne, Poissons, Pégase'},
+  {name:'Aigle', season:'Été', time:'22h–1h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Altair, Tarazed, Alshain', object:'Amas ouverts faibles', tip:'Pars de l’étoile brillante Altaïr et imagine une ligne avec les étoiles de la Voie lactée.', difficulty:'Facile', mythology:'L’aigle de Zeus.', neighbors:'Lyre, Flèche, Dauphin'},
+  {name:'Autel', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Arae', object:'Amas faibles', tip:'Recherche une petite forme sombre près du Scorpion et du Sagittaire.', difficulty:'Difficile', mythology:'Autel céleste ancien.', neighbors:'Scorpion, Sagittaire, Triangulum Australe'},
+  {name:'Bélier', season:'Automne', time:'22h–minuit', direction:'Est puis Sud', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Hamal, Sheratan, Mesarthim', object:'Galaxie NGC 772', tip:'Pars du Grand Carré de Pégase et descends vers l’étoile Hamal.', difficulty:'Facile', mythology:'Le bélier à la Toison d’or.', neighbors:'Taureau, Poissons, Triangulum'},
+  {name:'Cocher', season:'Hiver', time:'20h–1h', direction:'Est puis Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Capella, Menkalinan', object:'Amas M36, M37, M38', tip:'Cherche Capella, très brillante, puis regarde la forme pentagonale autour.', difficulty:'Facile', mythology:'Le conducteur de char.', neighbors:'Taureau, Gémeaux, Lynx'},
+  {name:'Bouvier', season:'Printemps', time:'21h–2h', direction:'Est puis Sud', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Arcturus, Izar, Seginus', object:'Amas globulaire M3', tip:'Suis la courbe de la poignée de la Grande Ourse jusqu’à Arcturus.', difficulty:'Facile', mythology:'Le gardien des ours.', neighbors:'Vierge, Couronne boréale, Grande Ourse'},
+  {name:'Burin', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Caeli', object:'Aucun objet célèbre', tip:'Petite constellation discrète près de la Colombe et de l’Éridan.', difficulty:'Difficile', mythology:'Outil de graveur.', neighbors:'Éridan, Colombe, Horloge'},
+  {name:'Girafe', season:'Hiver', time:'Toute la nuit', direction:'Nord', visibility:'Difficile', instrument:'Jumelles', stars:'Beta Camelopardalis', object:'Amas faibles', tip:'Grande zone vide entre la Grande Ourse et Cassiopée.', difficulty:'Difficile', mythology:'Constellation moderne de la girafe.', neighbors:'Céphée, Persée, Lynx'},
+  {name:'Cancer', season:'Printemps', time:'20h–23h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Acubens, Altarf', object:'M44 (la Crèche)', tip:'Entre Gémeaux et Lion, cherche un ciel sombre pour voir l’amas de la Crèche.', difficulty:'Moyenne', mythology:'Le crabe d’Hercule.', neighbors:'Gémeaux, Lion, Lynx'},
+  {name:'Chiens de chasse', season:'Printemps', time:'22h–2h', direction:'Est puis Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Cor Caroli, Chara', object:'Galaxie du Tourbillon (M51)', tip:'Sous la Grande Ourse et près du Bouvier, repère deux petites étoiles proches.', difficulty:'Moyenne', mythology:'Chiens du Bouvier.', neighbors:'Grande Ourse, Bouvier, Chevelure de Bérénice'},
+  {name:'Grand Chien', season:'Hiver', time:'20h–23h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Sirius, Mirzam, Adhara', object:'Amas M41', tip:'Sirius est l’étoile la plus brillante du ciel nocturne, parfaite pour retrouver la constellation.', difficulty:'Facile', mythology:'Le grand chien d’Orion.', neighbors:'Orion, Lièvre, Poupe'},
+  {name:'Petit Chien', season:'Hiver', time:'20h–23h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Procyon, Gomeisa', object:'Aucun objet majeur', tip:'Repère Orion, puis remonte vers Procyon, très brillante.', difficulty:'Facile', mythology:'Le petit chien d’Orion.', neighbors:'Gémeaux, Monoceros, Grand Chien'},
+  {name:'Capricorne', season:'Automne', time:'21h–1h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Deneb Algedi, Dabih, Algedi', object:'Amas globulaire M30', tip:'Cherche un grand triangle faible entre Verseau et Sagittaire.', difficulty:'Moyenne', mythology:'Chèvre-poisson.', neighbors:'Verseau, Sagittaire, Aigle'},
+  {name:'Carène', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Canopus, Miaplacidus, Avior', object:'Eta Carinae, Nébuleuse de la Carène', tip:'Canopus est une étoile très brillante du ciel austral.', difficulty:'Facile au sud', mythology:'La quille du navire d’Argo.', neighbors:'Voiles, Boussole, Croix du Sud'},
+  {name:'Cassiopée', season:'Toute l’année au nord', time:'Toute la nuit', direction:'Nord', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Schedar, Caph, Gamma Cassiopeiae', object:'M52, nébuleuses faibles', tip:'Cherche le grand W très facile à reconnaître autour de l’étoile Caph.', difficulty:'Facile', mythology:'La reine en forme de W.', neighbors:'Céphée, Persée, Andromède'},
+  {name:'Centaure', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Rigil Kentaurus, Hadar', object:'Oméga du Centaure, Nébuleuse du Boomerang', tip:'Rigil Kentaurus est l’une des étoiles les plus brillantes du ciel austral.', difficulty:'Moyenne', mythology:'Le centaure Chiron ou ses semblables.', neighbors:'Croix du Sud, Loup, Voiles'},
+  {name:'Céphée', season:'Toute l’année au nord', time:'Toute la nuit', direction:'Nord', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Alderamin, Alfirk, Errai', object:'Mu Cephei, nébuleuses faibles', tip:'Un petit pentagone au-dessus de Cassiopée, près du pôle nord céleste.', difficulty:'Facile', mythology:'Le roi Céphée.', neighbors:'Cassiopée, Girafe, Dragon'},
+  {name:'Baleine', season:'Automne', time:'21h–2h', direction:'Est puis Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Diphda, Menkar, Mira', object:'Mira, galaxie M77', tip:'Cherche une grande zone sombre entre le Bélier et le Verseau.', difficulty:'Moyenne', mythology:'Le monstre marin vaincu par Persée.', neighbors:'Bélier, Poissons, Eridan'},
+  {name:'Caméléon', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Chamaeleontis', object:'Amas faibles', tip:'Très petit et discret, près du pôle sud céleste dans un ciel très noir.', difficulty:'Difficile', mythology:'Le caméléon.', neighbors:'Oiseau de paradis, Octant, Mouche'},
+  {name:'Compas', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Circini', object:'Aucun objet majeur', tip:'Petit losange faible entre le Centaure et le Triangle austral.', difficulty:'Difficile', mythology:'Instrument de mesure.', neighbors:'Centaure, Triangle austral, Autel'},
+  {name:'Colombe', season:'Hiver', time:'20h–23h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Phact, Wazn', object:'Amas faibles', tip:'Sous le Lièvre et près de l’Eridan, cherche une petite forme simple.', difficulty:'Moyenne', mythology:'La colombe de la paix.', neighbors:'Lièvre, Poupe, Burin'},
+  {name:'Chevelure de Bérénice', season:'Printemps', time:'22h–2h', direction:'Est puis Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Diadem, Beta Comae', object:'Amas de galaxie de la Vierge, M53', tip:'Entre le Lion, la Vierge et le Bouvier, c’est une zone d’étoiles très fines.', difficulty:'Moyenne', mythology:'Chevelure de la reine Bérénice.', neighbors:'Bouvier, Lion, Vierge'},
+  {name:'Couronne australe', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Alphecca Meridiana, Meridiana', object:'Amas globulaire NGC 6723', tip:'Petit arc d’étoiles faible sous le Sagittaire.', difficulty:'Difficile', mythology:'Couronne du sud.', neighbors:'Sagittaire, Autel, Éridan'},
+  {name:'Couronne boréale', season:'Printemps', time:'21h–1h', direction:'Est puis Sud', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Alphecca, Nusakan', object:'Aucun objet majeur', tip:'Cherche un demi-cercle d’étoiles autour d’Alphecca, entre Bouvier et Hercule.', difficulty:'Facile', mythology:'La couronne d’Ariane.', neighbors:'Hercule, Bouvier, Serpent'},
+  {name:'Corbeau', season:'Printemps', time:'21h–1h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Gienah, Algorab', object:'Amas de galaxies faibles', tip:'Petit quadrilatère sous la Vierge, facile à trouver si le ciel est clair.', difficulty:'Facile', mythology:'Le corbeau d’Apollon.', neighbors:'Vierge, Coupe, Hydre'},
+  {name:'Coupe', season:'Printemps', time:'21h–1h', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alkes, Gienah', object:'Aucun objet très brillant', tip:'Repère la Vierge et le Corbeau, la Coupe est la petite zone entre les deux.', difficulty:'Difficile', mythology:'Une coupe rituelle.', neighbors:'Corbeau, Hydre, Vierge'},
+  {name:'Croix du Sud', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Acrux, Mimosa, Gacrux, Delta Crucis', object:'Sombre nébuleuse du Sac à charbon près', tip:'Très facile à voir au sud, elle sert aussi à trouver le pôle sud céleste.', difficulty:'Facile au sud', mythology:'Croix céleste célèbre.', neighbors:'Centaure, Voiles, Mouche'},
+  {name:'Cygne', season:'Été', time:'22h–2h', direction:'Est puis Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Deneb, Sadr, Albireo', object:'Nébuleuse du Voile, Amérique du Nord', tip:'Suis la Voie lactée et cherche la grande croix de Deneb à Albireo.', difficulty:'Facile', mythology:'Le cygne de Zeus.', neighbors:'Lyre, Aigle, Dragon'},
+  {name:'Dauphin', season:'Été', time:'22h–1h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Sualocin, Rotanev', object:'Aucun objet majeur', tip:'Petit losange au-dessus de l’Aigle, facile dans un ciel sombre.', difficulty:'Facile', mythology:'Le dauphin d’Apollon ou de Poséidon.', neighbors:'Aigle, Pégase, Petit Cheval'},
+  {name:'Dorade', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Doradus', object:'Grand Nuage de Magellan à proximité', tip:'Constellation australe discrète, utile comme repère vers les Nuages de Magellan.', difficulty:'Difficile', mythology:'Poisson tropical.', neighbors:'Table, Poisson volant, Mensa'},
+  {name:'Dragon', season:'Toute l’année au nord', time:'Toute la nuit', direction:'Nord', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Eltanin, Rastaban, Thuban', object:'Nébuleuse du Hibou (faible)', tip:'Long ruban d’étoiles qui serpente autour de la Petite Ourse.', difficulty:'Moyenne', mythology:'Dragon gardien.', neighbors:'Céphée, Hércule, Petite Ourse'},
+  {name:'Petit Cheval', season:'Été', time:'22h–1h', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Kitalpha', object:'Aucun objet majeur', tip:'Petite constellation entre Pégase et l’Aigle, très discrète.', difficulty:'Difficile', mythology:'Petit cheval voisin de Pégase.', neighbors:'Pégase, Dauphin, Aigle'},
+  {name:'Éridan', season:'Hiver', time:'20h–2h', direction:'Sud', visibility:'Œil nu par morceaux', instrument:'Jumelles utiles', stars:'Achernar, Cursa', object:'NGC 1300, objets faibles', tip:'Suis une longue ligne d’étoiles qui part d’Orion vers le sud.', difficulty:'Moyenne', mythology:'Le fleuve céleste.', neighbors:'Baleine, Horloge, Fourneau'},
+  {name:'Fourneau', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Fornacis', object:'Amas faibles', tip:'Petite et pâle, entre la Baleine et l’Éridan.', difficulty:'Difficile', mythology:'Fourneau scientifique.', neighbors:'Baleine, Éridan, Sculpteur'},
+  {name:'Gémeaux', season:'Hiver', time:'20h–1h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Castor, Pollux, Alhena', object:'M35', tip:'Deux étoiles brillantes côte à côte, très faciles à reconnaître.', difficulty:'Facile', mythology:'Les jumeaux Castor et Pollux.', neighbors:'Cancer, Cocher, Petit Chien'},
+  {name:'Grue', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Alnair, Beta Gruis', object:'NGC 7424', tip:'Regarde au-dessus de la Dorade et près du Toucan pour un grand “V” discret.', difficulty:'Moyenne', mythology:'L’oiseau grue.', neighbors:'Poisson austral, Toucan, Phénix'},
+  {name:'Hercule', season:'Été', time:'22h–2h', direction:'Est puis Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Rasalgethi, Kornephoros, Sarin', object:'Amas globulaires M13, M92', tip:'Cherche le grand quadrilatère entre la Couronne boréale et le Dragon.', difficulty:'Moyenne', mythology:'Le héros Hercule.', neighbors:'Lyre, Couronne boréale, Dragon'},
+  {name:'Horloge', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Horologii', object:'Aucun objet majeur', tip:'Très discrète, près de l’Éridan et du Fourneau.', difficulty:'Difficile', mythology:'Horloge astronomique.', neighbors:'Burin, Éridan, Fourneau'},
+  {name:'Hydre', season:'Printemps', time:'20h–1h', direction:'Sud', visibility:'Œil nu par morceaux', instrument:'Jumelles utiles', stars:'Alphard, Gamma Hydrae', object:'M48, M83 (selon la zone)', tip:'Très longue constellation, commence par l’étoile Alphard, très reconnaissable.', difficulty:'Moyenne', mythology:'Le monstre à plusieurs têtes.', neighbors:'Vierge, Corbeau, Lion'},
+  {name:'Hydre mâle', season:'Nord toute l’année', time:'Toute la nuit', direction:'Nord', visibility:'Difficile', instrument:'Jumelles', stars:'Epsilon Hydri', object:'Aucun objet majeur', tip:'Petite constellation australe, à chercher loin des grandes étoiles brillantes.', difficulty:'Difficile', mythology:'Hydre mâle australe.', neighbors:'Caméléon, Toucan, Horloge'},
+  {name:'Indien', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Indi', object:'Amas faibles', tip:'Petite forme discrète entre le Paon et le Phénix.', difficulty:'Difficile', mythology:'Peuples et archers d’Amérique du Sud.', neighbors:'Paon, Phénix, Oiseau de paradis'},
+  {name:'Lézard', season:'Automne', time:'21h–2h', direction:'Est puis Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Lacertae', object:'Amas faibles', tip:'Fine ligne ondulée entre Céphée et le Cygne.', difficulty:'Difficile', mythology:'Petit lézard céleste.', neighbors:'Céphée, Cygne, Andromède'},
+  {name:'Lion', season:'Printemps', time:'20h–2h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Régulus, Denebola, Algieba', object:'M65, M66, Leo Triplet', tip:'Cherche la faucille du Lion, puis avance vers l’étoile Denebola.', difficulty:'Facile', mythology:'Le lion de Némée.', neighbors:'Cancer, Vierge, Chevelure de Bérénice'},
+  {name:'Petit Lion', season:'Printemps', time:'22h–2h', direction:'Est puis Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Praecipua', object:'Galaxies faibles', tip:'Petit arc entre le Lion et la Grande Ourse, peu lumineux mais simple en ciel noir.', difficulty:'Difficile', mythology:'Petit lion céleste.', neighbors:'Lion, Grande Ourse, Lynx'},
+  {name:'Lièvre', season:'Hiver', time:'20h–23h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Arneb, Nihal', object:'Amas globulaires faibles', tip:'Sous Orion et juste sous le pied du Grand Chien, forme de petit quadrilatère.', difficulty:'Facile', mythology:'Le lièvre chassé.', neighbors:'Orion, Grand Chien, Colombe'},
+  {name:'Balance', season:'Printemps', time:'21h–1h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Zubenelgenubi, Zubeneschamali', object:'Aucun objet majeur', tip:'Entre la Vierge et le Scorpion, cherche deux étoiles relativement brillantes.', difficulty:'Facile', mythology:'La balance de la justice.', neighbors:'Vierge, Scorpion, Ophiuchus'},
+  {name:'Loup', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Alpha Lupi, Beta Lupi', object:'Amas faibles', tip:'Petite forme triangulaire près du Centaure et du Scorpion.', difficulty:'Moyenne', mythology:'Loup offert en sacrifice.', neighbors:'Centaure, Scorpion, Autel'},
+  {name:'Lynx', season:'Hiver', time:'21h–2h', direction:'Nord puis Est', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Lyncis', object:'Galaxies faibles', tip:'Très pâle, située entre la Grande Ourse, le Cocher et les Gémeaux.', difficulty:'Difficile', mythology:'Lynx discret.', neighbors:'Cocher, Grande Ourse, Petit Lion'},
+  {name:'Lyre', season:'Été', time:'22h–2h', direction:'Est puis Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Véga, Sheliak, Sulafat', object:'M57 (anneau), amas ouverts', tip:'Cherche Véga, très brillante, puis la petite forme de harpe autour.', difficulty:'Facile', mythology:'La lyre d’Orphée.', neighbors:'Cygne, Hercule, Aigle'},
+  {name:'Table', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Mensae', object:'Aucun objet majeur', tip:'Très petite et discrète, près du pôle sud céleste.', difficulty:'Difficile', mythology:'Table de montagne.', neighbors:'Dorade, Caméléon, Poisson volant'},
+  {name:'Microscope', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Gamma Microscopii', object:'Aucun objet majeur', tip:'Une des plus petites constellations, presque invisible sans bon ciel.', difficulty:'Difficile', mythology:'Instrument astronomique.', neighbors:'Sagittaire, Capricorne, Poisson austral'},
+  {name:'Licorne', season:'Hiver', time:'20h–23h', direction:'Sud', visibility:'Œil nu par parties', instrument:'Jumelles utiles', stars:'Beta Monocerotis', object:'Nébuleuse de la Rosette, amas M46', tip:'Entre Orion, le Petit Chien et le Grand Chien, cherche une zone riche en amas.', difficulty:'Moyenne', mythology:'Licorne imaginaire.', neighbors:'Orion, Grand Chien, Petit Chien'},
+  {name:'Mouche', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Muscae', object:'Amas faibles', tip:'Petit losange sous la Croix du Sud, dans le ciel austral.', difficulty:'Difficile', mythology:'La mouche australe.', neighbors:'Croix du Sud, Centaure, Caméléon'},
+  {name:'Règle', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Normae', object:'Amas faibles', tip:'Minuscule, dans une région dense du ciel austral près du Scorpion.', difficulty:'Difficile', mythology:'Règle de géomètre.', neighbors:'Scorpion, Autel, Loup'},
+  {name:'Octant', season:'Sud toute l’année', time:'Toute la nuit', direction:'Très sud', visibility:'Difficile', instrument:'Jumelles', stars:'Nu Octantis', object:'Pôle sud céleste voisin', tip:'Constellation minuscule autour du pôle sud céleste, utile surtout comme repère.', difficulty:'Difficile', mythology:'Instrument de navigation.', neighbors:'Oiseau de paradis, Hydre mâle, Toucan'},
+  {name:'Ophiuchus', season:'Été', time:'21h–1h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Rasalhague, Sabik, Cebalrai', object:'M10, M12, M14', tip:'Grande zone entre Hercule, le Scorpion et le Serpent.', difficulty:'Moyenne', mythology:'Le porteur du serpent.', neighbors:'Scorpion, Hercule, Sagittaire'},
+  {name:'Orion', season:'Hiver', time:'19h–23h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Bételgeuse, Rigel, Bellatrix, Saiph', object:'Nébuleuse d’Orion (M42)', tip:'Commence par la ceinture d’Orion, puis repère Bételgeuse et Rigel de chaque côté.', difficulty:'Facile', mythology:'Le chasseur Orion.', neighbors:'Taureau, Grand Chien, Lièvre'},
+  {name:'Paon', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Peacock', object:'Aucun objet majeur', tip:'Une étoile brillante et peu d’autres repères, près du Pavo australe.', difficulty:'Moyenne', mythology:'Le paon.', neighbors:'Indien, Oiseau de paradis, Octant'},
+  {name:'Pégase', season:'Automne', time:'20h–23h', direction:'Est puis Sud', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Markab, Scheat, Algenib, Enif', object:'M15', tip:'Le Grand Carré est le meilleur point de départ pour la trouver.', difficulty:'Facile', mythology:'Cheval ailé.', neighbors:'Andromède, Poissons, Verseau'},
+  {name:'Persée', season:'Automne et Hiver', time:'20h–2h', direction:'Nord-est puis Haut', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Mirfak, Algol, Atik', object:'Double amas de Persée', tip:'Pars de Cassiopée et descend vers le Double amas, très beau aux jumelles.', difficulty:'Facile', mythology:'Le héros Persée.', neighbors:'Cassiopée, Andromède, Aurige'},
+  {name:'Phénix', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Ankaa', object:'Amas faibles', tip:'Cherche une petite forme triangulaire dans le ciel austral entre Grue et Dorade.', difficulty:'Moyenne', mythology:'Oiseau renaissant.', neighbors:'Grue, Dorade, Toucan'},
+  {name:'Peintre', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Pictoris', object:'Étoile Beta Pictoris', tip:'Petite constellation moderne, difficile à voir sans carte détaillée.', difficulty:'Difficile', mythology:'Le chevalet du peintre.', neighbors:'Dorade, Colombe, Lièvre'},
+  {name:'Poissons', season:'Automne', time:'21h–1h', direction:'Est puis Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Alrisha, Fum al Samakah', object:'Aucun objet majeur', tip:'Grande forme faible près de Pégase et d’Andromède, utile pour terminer le Grand Carré.', difficulty:'Moyenne', mythology:'Les deux poissons liés par un fil.', neighbors:'Bélier, Verseau, Pégase'},
+  {name:'Poisson austral', season:'Automne', time:'20h–23h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Fomalhaut', object:'Aucun objet majeur', tip:'Fomalhaut est l’astérisme principal, facile à repérer seul.', difficulty:'Facile', mythology:'Le poisson du sud.', neighbors:'Verseau, Grue, Dorade'},
+  {name:'Poupe', season:'Hiver', time:'20h–23h', direction:'Sud', visibility:'Œil nu par morceaux', instrument:'Jumelles utiles', stars:'Naos, Tureis', object:'Amas M93', tip:'Fais attention : la grande Poupe faisait autrefois partie d’Argo, proche du Grand Chien.', difficulty:'Moyenne', mythology:'La poupe du navire Argo.', neighbors:'Grand Chien, Carène, Colombe'},
+  {name:'Pyxide', season:'Hiver', time:'20h–23h', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Pyxidis', object:'Amas faibles', tip:'Petite et discrète, près de la Poupe et de l’Hydre.', difficulty:'Difficile', mythology:'Boussole ou boîte d’instruments.', neighbors:'Poupe, Hydre, Carène'},
+  {name:'Réticule', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Reticuli', object:'Aucun objet majeur', tip:'Très petite constellation australe, près de la Dorade.', difficulty:'Difficile', mythology:'Réticule d’astronome.', neighbors:'Dorade, Horloge, Table'},
+  {name:'Flèche', season:'Été', time:'22h–1h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Sham, Tseen Foo', object:'Amas M71', tip:'Petite flèche entre l’Aigle et le Cygne, facile à reconnaître avec un ciel noir.', difficulty:'Facile', mythology:'Flèche d’Hercule ou de Cupidon.', neighbors:'Aigle, Cygne, Dauphin'},
+  {name:'Sagittaire', season:'Été', time:'21h–1h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Kaus Australis, Nunki, Ascella', object:'M8, M20, M17, M22', tip:'Cherche la forme de théière, très utile pour repérer le centre de la Voie lactée.', difficulty:'Facile', mythology:'L’archer centaure.', neighbors:'Scorpion, Ophiuchus, Capricorne'},
+  {name:'Scorpion', season:'Été', time:'21h–23h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Antares, Shaula, Sargas', object:'M4, M6, M7', tip:'Antares est l’étoile rouge centrale; la queue recourbée aide beaucoup.', difficulty:'Facile', mythology:'Le scorpion d’Artémis.', neighbors:'Sagittaire, Balance, Ophiuchus'},
+  {name:'Sculpteur', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Œil nu par morceaux', instrument:'Jumelles utiles', stars:'Alpha Sculptoris', object:'Galaxies faibles', tip:'Grande mais pâle, une bonne carte aide beaucoup pour la reconnaître.', difficulty:'Moyenne', mythology:'Atelier du sculpteur.', neighbors:'Phénix, Fourneau, Baleine'},
+  {name:'Bouclier', season:'Été', time:'22h–1h', direction:'Sud', visibility:'Difficile', instrument:'Jumelles utiles', stars:'Alpha Scuti', object:'M11 (Amas du Canard sauvage)', tip:'Petit bouclier près du Sagittaire et de l’Aigle, riche en étoiles faibles.', difficulty:'Moyenne', mythology:'Bouclier d’un héros.', neighbors:'Sagittaire, Aigle, Serpent'},
+  {name:'Serpent', season:'Été', time:'21h–1h', direction:'Sud', visibility:'Œil nu par parties', instrument:'Jumelles utiles', stars:'Unukalhai, Alya', object:'M5', tip:'Le Serpent est coupé en deux par Ophiuchus; repère la tête puis le corps.', difficulty:'Moyenne', mythology:'Le serpent tenu par Ophiuchus.', neighbors:'Ophiuchus, Hercule, Balance'},
+  {name:'Sextant', season:'Hiver', time:'20h–23h', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Sextantis', object:'Aucun objet majeur', tip:'Très faible, près de l’étoile Régulus et de l’Hydre.', difficulty:'Difficile', mythology:'Instrument de mesure.', neighbors:'Lion, Hydre, Coupe'},
+  {name:'Taureau', season:'Hiver', time:'20h–1h', direction:'Est puis Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Aldébaran, Elnath, Alcyone', object:'Pléiades, Hyades, Nébuleuse du Crabe', tip:'Repère le V des Hyades et le petit amas des Pléiades au-dessus.', difficulty:'Facile', mythology:'Le taureau de Zeus.', neighbors:'Orion, Cocher, Bélier'},
+  {name:'Télescope', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Alpha Telescopii', object:'Aucun objet majeur', tip:'Petite constellation très discrète du ciel austral.', difficulty:'Difficile', mythology:'Instrument astronomique.', neighbors:'Sagittaire, Couronne australe, Autel'},
+  {name:'Triangle', season:'Automne', time:'21h–1h', direction:'Est puis Sud', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Mothallah, Beta Trianguli', object:'Galaxie du Triangle (M33) à proximité', tip:'Petit triangle lumineux entre Andromède et le Bélier.', difficulty:'Facile', mythology:'Forme géométrique simple.', neighbors:'Andromède, Bélier, Pérsée'},
+  {name:'Triangle austral', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Atria, Beta Trianguli Australis', object:'Aucun objet majeur', tip:'Trois étoiles assez brillantes en forme de triangle près de la Croix du Sud.', difficulty:'Facile', mythology:'Triangle du sud.', neighbors:'Autel, Centaure, Mouche'},
+  {name:'Toucan', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Alpha Toucanae', object:'Petit Nuage de Magellan à proximité', tip:'Cherche un petit groupe d’étoiles près de la Petite Ourse australe et du Phénix.', difficulty:'Moyenne', mythology:'Oiseau toucan.', neighbors:'Octant, Hydre mâle, Phénix'},
+  {name:'Grande Ourse', season:'Toute l’année au nord', time:'Toute la nuit', direction:'Nord', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Dubhe, Merak, Phecda, Alioth, Mizar, Alkaid', object:'Galaxie M81, M82', tip:'Le Grand Chariot est la partie la plus connue; utilise les deux étoiles du bord pour viser l’étoile polaire.', difficulty:'Facile', mythology:'La grande ourse du mythe grec.', neighbors:'Petite Ourse, Dragon, Bouvier'},
+  {name:'Petite Ourse', season:'Toute l’année au nord', time:'Toute la nuit', direction:'Nord', visibility:'Œil nu', instrument:'Jumelles facultatives', stars:'Polaris, Kochab, Pherkad', object:'Étoile polaire', tip:'La dernière étoile du manche est Polaris, l’étoile polaire, très utile pour l’orientation.', difficulty:'Facile', mythology:'La petite ourse.', neighbors:'Grande Ourse, Dragon, Céphée'},
+  {name:'Voiles', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Œil nu par parties', instrument:'Jumelles utiles', stars:'Gamma Velorum, Delta Velorum', object:'Nébuleuse du Voile', tip:'Très belle zone riche de la Voie lactée, près de Carène et de la Croix du Sud.', difficulty:'Moyenne', mythology:'Voiles du navire Argo.', neighbors:'Carène, Mouche, Centaure'},
+  {name:'Vierge', season:'Printemps', time:'20h–1h', direction:'Sud', visibility:'Œil nu', instrument:'Jumelles utiles', stars:'Spica, Porrima, Vindemiatrix', object:'Amas de la Vierge', tip:'Spica est l’étoile la plus simple à trouver; ensuite, la constellation s’étend en une grande zone pâle.', difficulty:'Facile', mythology:'La jeune fille ou la déesse de la moisson.', neighbors:'Lion, Balance, Bouvier'},
+  {name:'Poisson volant', season:'Sud toute l’année', time:'Toute la nuit', direction:'Sud', visibility:'Difficile', instrument:'Jumelles', stars:'Beta Volantis', object:'Aucun objet majeur', tip:'Petite constellation australe près de la Dorade et du Mensa.', difficulty:'Difficile', mythology:'Poisson ailé.', neighbors:'Dorade, Mensa, Caméléon'},
+  {name:'Petit Renard', season:'Été', time:'22h–1h', direction:'Sud', visibility:'Difficile', instrument:'Jumelles utiles', stars:'Anser', object:'M27 (nébuleuse de l’Haltère)', tip:'Cherche une petite forme près du Cygne, très intéressante aux jumelles.', difficulty:'Moyenne', mythology:'Petit renard céleste.', neighbors:'Cygne, Flèche, Dauphin'}
+];
+
+const cards = document.getElementById('cards');
+const search = document.getElementById('search');
+const filterSeason = document.getElementById('filterSeason');
+
+function render(){
+  const q = search.value.trim().toLowerCase();
+  const season = filterSeason.value;
+  cards.innerHTML = constellations
+    .filter(c => (!q || (c.name + ' ' + Object.values(c).join(' ')).toLowerCase().includes(q)) && (!season || c.season === season))
+    .map(c => `
+      <article class="card">
+        <h3>${c.name}</h3>
+        <div class="chips"><span class="chip">${c.season}</span><span class="chip">${c.difficulty}</span><span class="chip">${c.visibility}</span></div>
+        <div class="meta">
+          <div><span class="label">Meilleure heure</span>${c.time}</div>
+          <div><span class="label">Direction</span>${c.direction}</div>
+          <div><span class="label">Instrument</span>${c.instrument}</div>
+          <div><span class="label">Étoiles</span>${c.stars}</div>
+          <div><span class="label">Objet(s)</span>${c.object}</div>
+          <div><span class="label">Voisines</span>${c.neighbors}</div>
+        </div>
+        <div class="tip"><strong>Conseil :</strong> ${c.tip}</div>
+        <div class="small"><strong>Mythologie :</strong> ${c.mythology}</div>
+      </article>
+    `).join('');
+}
+search.addEventListener('input', render);
+filterSeason.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
